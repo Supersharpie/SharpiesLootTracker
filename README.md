@@ -1,6 +1,6 @@
 # Sharpie's Loot Tracker
 
-**Version 1.1.1** | Works on **WoW Forever**
+**Version 1.2.0** | Works on **WoW Forever**
 
 **See what your farm is really worth:** coin, items by category, and gold per hour.
 
@@ -19,6 +19,8 @@ Start farming and it tracks your session on its own: what dropped, what it's wor
 - **Compact bar:** one line with state, time, gold per hour and bags. Use the button in the header or double-click it, and drag its corner to change the width.
 - **Report:** post a one-line summary to your group, guild or a friend.
 - **Ignore list:** Ctrl-right-click a row to always ignore that item. Quest items are ignored by default.
+
+With **Sharpie's Gear Judge** installed, its Home page shows your session too.
 
 Disenchanting, prospecting, milling and opening clams or lockboxes count what you got, not the item as well.
 

@@ -27,6 +27,13 @@ do
         T.Accent = { c.r, c.g, c.b }
         T.Value = { c.r + (1 - c.r) * 0.4, c.g + (1 - c.g) * 0.4, c.b + (1 - c.b) * 0.4 }
     end
+    -- 1.2.0: with Sharpie's Gear Judge loaded, use its colours so the two windows always match
+    local M = _G.MSC
+    if M and type(M.Theme) == "table" then
+        for _, key in ipairs({ "Accent", "Value", "Text", "Muted", "Window", "Panel", "Edge" }) do
+            if type(M.Theme[key]) == "table" then T[key] = M.Theme[key] end
+        end
+    end
 end
 
 local STATES = {
@@ -787,8 +794,20 @@ function UI.RefreshList()
     emptyText:SetShown(#filtered == 0)
 end
 
+local refreshWhenShown, showHooked = false, false
 function UI.Refresh()
     if not frame then return end
+    -- Hidden: every loot used to rebuild the list (up to 500 rows); catch up when it's shown.
+    if not frame:IsShown() then
+        refreshWhenShown = true
+        if not showHooked then
+            showHooked = true
+            frame:HookScript("OnShow", function()
+                if refreshWhenShown then refreshWhenShown = false; UI.Refresh() end
+            end)
+        end
+        return
+    end
     local s = ns.char.session
     startBtn.text:SetText(s.running and L["Pause"] or ((s.elapsed > 0) and L["Continue"] or L["Start"]))
     RefreshTabs()

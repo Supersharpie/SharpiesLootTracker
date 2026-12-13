@@ -241,6 +241,24 @@ function ns.ReportLine()
     return line
 end
 
+-- =============================================================
+-- Read-only API (1.2.0): Sharpie's Gear Judge's Home page shows the session from this. Nothing here changes it.
+-- =============================================================
+_G.SharpiesLootTrackerAPI = {
+    -- { running, seconds, net (copper: coin + item value - costs), perHour (nil the first 2 minutes), bestLink, kills }
+    -- or nil before the saved data has loaded
+    GetSession = function()
+        local s = ns.char and ns.char.session
+        if not s then return nil end
+        local t = ns.GetTotals("ALL")
+        local net = t.coin + t.value - t.costs
+        return { running = s.running and true or false, seconds = ns.GetElapsed(), net = net,
+            perHour = ns.GetPerHour(net), bestLink = t.priciestLink, kills = t.kills }
+    end,
+    -- Opens or closes the Loot Tracker window
+    Toggle = function() if ns.UI then ns.UI.SetShown(not ns.UI.IsShown()) end end,
+}
+
 local CHANNELS = {
     s = "SAY", say = "SAY", p = "PARTY", party = "PARTY", g = "GUILD", guild = "GUILD",
     r = "RAID", raid = "RAID", i = "INSTANCE_CHAT", instance = "INSTANCE_CHAT", w = "WHISPER", whisper = "WHISPER",

@@ -118,11 +118,15 @@ local blockers = {}
 local BLOCK_OPEN = {
     MERCHANT_SHOW = "merchant", MAIL_SHOW = "mail", TRADE_SHOW = "trade",
     AUCTION_HOUSE_SHOW = "auction", BANKFRAME_OPENED = "bank", GUILDBANKFRAME_OPENED = "guildbank",
+    QUEST_COMPLETE = "quest", -- quest rewards arrive as "You receive item": not loot
 }
 local BLOCK_CLOSE = {
     MERCHANT_CLOSED = "merchant", MAIL_CLOSED = "mail", TRADE_CLOSED = "trade",
     AUCTION_HOUSE_CLOSED = "auction", BANKFRAME_CLOSED = "bank", GUILDBANKFRAME_CLOSED = "guildbank",
+    QUEST_FINISHED = "quest",
 }
+-- The reward's chat line can come just after the quest window shuts: skip items for a moment after a turn-in.
+local questRewardUntil = 0
 
 -- Quest gold comes from QUEST_TURNED_IN. If a client also posts it as a money message,
 -- both arrive together with the same amount, so the second one is skipped.
@@ -297,7 +301,7 @@ tracker:SetScript("OnEvent", function(_, event, arg1, arg2, arg3)
     if not ns.char then return end
 
     if event == "CHAT_MSG_LOOT" then
-        if next(blockers) or not Compat.IsReadableString(arg1) then return end
+        if next(blockers) or GetTime() < questRewardUntil or not Compat.IsReadableString(arg1) then return end
         local link, qty = ParseItemMessage(arg1)
         if not link then return end
         if SkipItemSourced(link) or ns.IsIgnored(link) then ns.NoteActivity() return end
@@ -308,6 +312,7 @@ tracker:SetScript("OnEvent", function(_, event, arg1, arg2, arg3)
         if copper > 0 then AddCoin(copper, "loot") end
     elseif event == "QUEST_TURNED_IN" then
         -- args: questID, xpReward, moneyReward
+        questRewardUntil = GetTime() + 1.5
         if ns.db.countQuestMoney and type(arg3) == "number" and arg3 > 0 then AddCoin(arg3, "quest") end
     end
 end)

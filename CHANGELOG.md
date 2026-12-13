@@ -1,5 +1,17 @@
 # Sharpie's Loot Tracker - Version History
 
+## 🚀 v1.2.0
+
+### ✨ New
+- With **Sharpie's Gear Judge** 3.12.0, its Home page shows this session's time, value, gold per hour and best drop, with a button to open the tracker.
+
+### 🔧 Changes
+- With Sharpie's Gear Judge loaded, the window uses its colours, so the two always match.
+
+### 🐛 Fixes
+- Quest rewards are no longer counted as loot, and no longer start a session.
+- The loot list is no longer rebuilt on every loot while the window is closed; it catches up when you open it.
+
 ## 🚀 v1.1.1
 
 ### 🐛 Fixes
